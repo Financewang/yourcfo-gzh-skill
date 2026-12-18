@@ -1,3 +1,5 @@
+> **已废弃（2026-12-18）**：本号抛弃流量与 GEO 打法，不再为被 AI 引用而写作。此文件保留作历史记录，不再执行。现行规则见 `references/writing-system.md`。
+
 # GEO 写作规则（geo-playbook）
 
 > 写稿时对照；`scripts/geo_audit.py` 按这里的规则做机器体检。

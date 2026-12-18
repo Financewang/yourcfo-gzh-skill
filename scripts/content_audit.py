@@ -3,7 +3,7 @@
 
 和平台 HTML 校验（validate_gzh_html.py）分工不同：那个管"能不能粘贴"，
 这个管"能不能发"。合规类内容的返工点不在样式，在倒计时过期、文号缺失、
-金额无出处、AI 体句式、CTA 重复这五类。
+金额无出处、AI 体句式、引流话术这五类。
 
 用法:
     content_audit.py <file.md|file.html> [--pubdate YYYY-MM-DD] [--layer 入口|转化|沉淀]
@@ -64,7 +64,7 @@ COUNTDOWN_TEXT = re.compile(r"还(?:剩|有)\s*(\d{1,4})\s*天")
 DATE_IN_TEXT = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
 
 # ── CTA ──────────────────────────────────────────────
-CTA = re.compile(r"欢迎加入星球聊一聊")
+CTA = re.compile(r"欢迎加入星球|加入星球|扫码|二维码|加微信|私信我|点击关注")
 
 # ── 标点 ──────────────────────────────────────────────
 HALF_PUNCT = re.compile(r"[\u4e00-\u9fff][,;!?]")
@@ -174,12 +174,8 @@ def check_ai_style(text, r):
 
 def check_cta(text, layer, r):
     n = len(CTA.findall(text))
-    if n == 0 and layer in ("转化", "沉淀"):
-        r.err("CTA-01", f"{layer}层文章缺少星球 CTA")
-    elif n > 1:
-        r.err("CTA-02", f"星球 CTA 出现 {n} 次，应有且仅有一次")
-    elif n >= 1 and layer == "入口":
-        r.warn("CTA-03", "入口层文章出现星球 CTA，建议改为指向次日文章")
+    if n:
+        r.err("CTA-01", f"出现引流话术 {n} 处：本号不做涨粉引流，删掉")
 
 
 def strip_markers(text):
@@ -233,7 +229,7 @@ def main():
         check_cta(text, a.layer, r)
         check_backref(text, a.layer, r)
     else:
-        r.warn("LY-01", "未指定 --layer，跳过 CTA 与回指检查")
+        r.warn("LY-01", "未指定 --layer，跳过回指检查")
 
     sys.exit(r.dump())
 
